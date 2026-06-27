@@ -1,6 +1,8 @@
-# Frontend dependencies (pinned). The Streamlit app is fully independent of the
-# backend's heavy ML deps — it only talks to the API over HTTP.
+# Frontend dependencies. The Streamlit app only talks to the backend over HTTP,
+# so it stays light. Lower-bound ranges (not exact pins) so the host's Python
+# version — Streamlit Cloud currently builds on Python 3.14 — can resolve to
+# versions that ship prebuilt wheels (avoids slow/failing source builds).
 
-streamlit==1.41.1
-requests==2.32.3
-pandas==2.2.3        # used by the Evaluation Dashboard charts/tables
+streamlit>=1.41
+requests>=2.31
+pandas>=2.2
