@@ -1,0 +1,10 @@
+# Evaluation dependencies (pinned). Install AFTER backend/requirements.txt:
+#   pip install -r backend/requirements.txt
+#   pip install -r eval/requirements.txt
+#
+# RAGAS evolves quickly; if these versions conflict with the backend pins or the
+# import names below differ, paste the error and we'll align to your version.
+
+ragas==0.2.14            # evaluation framework
+datasets==3.2.0          # RAGAS dataset backend
+pandas==2.2.3            # results aggregation (RAGAS .to_pandas())

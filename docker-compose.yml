@@ -1,0 +1,32 @@
+# Local full-stack run:  docker compose up --build
+# Reads LLM/Langfuse keys from your .env file in the project root.
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - ENVIRONMENT=production
+    volumes:
+      # Persist the vector index and model cache across restarts.
+      - ./faiss_index:/app/faiss_index
+      - hf_cache:/app/.hf_cache
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "8501:8501"
+    environment:
+      # Inside the compose network the backend is reachable by service name.
+      - BACKEND_URL=http://backend:8000
+    depends_on:
+      - backend
+
+volumes:
+  hf_cache:

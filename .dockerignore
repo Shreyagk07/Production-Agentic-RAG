@@ -1,0 +1,25 @@
+# Keep build context small and images clean.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Local data / caches (recreated at runtime)
+chroma_db/
+.cache/
+eval/.eval_chroma/
+eval/.eval_cache/
+.hf_cache/
+
+# Secrets & VCS
+.env
+.env.*
+!.env.example
+.git/
+.github/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

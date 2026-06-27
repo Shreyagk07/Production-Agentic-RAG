@@ -1,0 +1,39 @@
+# Backend dependencies (pinned). We add to this file as the project grows.
+#
+# If a pin ever fails to resolve on your machine, tell me the error and we'll
+# bump it — but pinning keeps local/CI/deploy environments reproducible.
+
+# --- Phase 0: web framework + typed settings --------------------------------
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+pydantic-settings==2.7.1
+python-dotenv==1.0.1
+python-multipart==0.0.20          # required by FastAPI for file uploads
+
+# --- Phase 1: ingestion (loaders, splitting, embeddings, vector store) ------
+langchain-core==0.3.29
+langchain-community==0.3.14        # PyPDFLoader, TextLoader, WebBaseLoader
+langchain-text-splitters==0.3.5    # RecursiveCharacterTextSplitter
+langchain-huggingface==0.1.2       # HuggingFaceEmbeddings wrapper
+# Vector store: FAISS (faiss-cpu has prebuilt Windows wheels — no C++ compiler,
+# and no chromadb cascade on the langchain pins). Used via langchain_community's
+# FAISS wrapper. This is the swap seam (see app/core/vectorstore.py).
+faiss-cpu>=1.8.0,<2
+sentence-transformers==3.3.1       # local embedding models (pulls torch, CPU)
+pypdf==5.1.0                       # PDF text extraction
+beautifulsoup4==4.12.3             # HTML parsing for WebBaseLoader
+
+# --- Phase 2: LLM providers (pick one key at runtime) -----------------------
+langchain-groq==0.2.3              # Groq chat models (default)
+langchain-google-genai==2.0.8     # Google Gemini chat models (fallback)
+
+# --- Phase 3: hybrid retrieval + re-ranking ---------------------------------
+rank-bm25==0.2.2                  # BM25 keyword search (used via BM25Retriever)
+# Cross-encoder re-ranker uses sentence-transformers (already pinned above).
+
+# --- Phase 4: agentic orchestration -----------------------------------------
+langgraph==0.2.61                 # graph-based agent (plan -> retrieve -> synthesize)
+
+# --- Phase 9: observability -------------------------------------------------
+langfuse==3.2.1                   # tracing via LangChain callback handler (optional)

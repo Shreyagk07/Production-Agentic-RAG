@@ -1,0 +1,6 @@
+# Frontend dependencies (pinned). The Streamlit app is fully independent of the
+# backend's heavy ML deps — it only talks to the API over HTTP.
+
+streamlit==1.41.1
+requests==2.32.3
+pandas==2.2.3        # used by the Evaluation Dashboard charts/tables

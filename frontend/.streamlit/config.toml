@@ -1,0 +1,14 @@
+# Custom theme — a clean, modern light palette with a violet accent.
+[theme]
+base = "light"
+primaryColor = "#6C5CE7"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F5FB"
+textColor = "#1A1A2E"
+font = "sans serif"
+
+[server]
+maxUploadSize = 50          # MB; matches typical free-tier limits
+
+[browser]
+gatherUsageStats = false

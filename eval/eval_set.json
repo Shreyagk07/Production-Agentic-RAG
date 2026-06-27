@@ -1,0 +1,28 @@
+{
+  "description": "Fixed evaluation set for the Agentic RAG pipeline. The corpus is ingested into an isolated index before scoring, so results are reproducible.",
+  "corpus": [
+    "samples/agentic_rag_overview.md"
+  ],
+  "samples": [
+    {
+      "question": "What is corrective RAG?",
+      "ground_truth": "Corrective RAG grades retrieved context before answering. If the context cannot support an answer, the agent reformulates the query and retries a bounded number of times, which reduces hallucination on hard questions."
+    },
+    {
+      "question": "How does the grounding score lead to abstention?",
+      "ground_truth": "A grounding score measures how well the final answer is supported by the retrieved sources. When it falls below a configured threshold, the system abstains and says it cannot answer confidently from the documents instead of guessing."
+    },
+    {
+      "question": "What does hybrid retrieval combine?",
+      "ground_truth": "Hybrid retrieval combines dense vector search with BM25 keyword search, and a cross-encoder then re-ranks the fused candidates for final relevance."
+    },
+    {
+      "question": "What is semantic caching and what is its benefit?",
+      "ground_truth": "Semantic caching stores past answers keyed by the question's embedding, so a semantically similar question returns instantly at zero LLM cost."
+    },
+    {
+      "question": "Why is BM25 useful inside hybrid retrieval?",
+      "ground_truth": "BM25 captures exact keyword matches such as rare identifiers, product codes, and error strings, complementing dense semantic search which can miss exact tokens."
+    }
+  ]
+}

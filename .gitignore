@@ -1,0 +1,44 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# --- Virtual environments ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- Environment / secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Local data stores (vector DB, caches) ---
+faiss_index/
+chroma_db/
+*.sqlite3
+.cache/
+
+# --- Eval harness temp artifacts (keep eval/results/metrics.json) ---
+eval/.eval_faiss/
+eval/.eval_cache/
+
+# --- Testing / tooling ---
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- OS / editor noise ---
+.DS_Store
+Thumbs.db
+.idea/
+
+# --- Streamlit local secrets (Phase 10) ---
+.streamlit/secrets.toml
